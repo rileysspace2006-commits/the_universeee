@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE CHUHA-VERSE | December 29</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root{
+ --bg:#080610;
+ --panel:#120d20;
+ --panel2:#19122a;
+ --purple:#a88bff;
+ --pink:#ff91c8;
+ --cyan:#80eaff;
+ --white:#f5edff;
+ --muted:#a79ab9;
+ --line:#332648;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:'DM Sans',sans-serif;overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.7}
+#app{position:relative;z-index:1}
+.screen{display:none;min-height:100vh;animation:appear .7s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mono{font-family:'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase}
+.muted{color:var(--muted)}
+.gradient{
+ background:linear-gradient(110deg,var(--pink),var(--purple),var(--cyan));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+button.primary{
+ border:0;border-radius:30px;padding:14px 24px;
+ color:#100b19;font-weight:800;
+ background:linear-gradient(110deg,var(--pink),var(--purple),var(--cyan));
+ transition:.25s;
+}
+button.primary:hover{transform:translateY(-3px);filter:brightness(1.1)}
+button.secondary{
+ background:transparent;color:var(--white);
+ border:1px solid var(--line);padding:12px 19px;border-radius:30px;
+}
+button.secondary:hover{border-color:var(--purple);color:var(--cyan)}
+button:disabled{opacity:.3;cursor:not-allowed}
+.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:3px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(43px,8vw,88px);line-height:1.02;letter-spacing:-4px}
+h2{font-size:clamp(30px,5vw,53px);letter-spacing:-2px}
+p{line-height:1.8;color:#c4b8d4}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wrap{width:min(1050px,90%);margin:auto}
+.section-head{padding:105px 0 35px}
+.section-head p{max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{
+ background:linear-gradient(145deg,#191229,#0f0b19);
+ border:1px solid var(--line);border-radius:19px;padding:24px;
+ transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:#765b9d}
+.card .emoji{font-size:30px;margin-bottom:17px}
+.card h3{font-size:19px}
+.card p{font-size:13px}
+.divider{height:1px;background:var(--line);margin:25px 0}
+.pill{
+ display:inline-block;padding:7px 12px;border:1px solid var(--line);
+ border-radius:30px;font:10px 'DM Mono',monospace;
+ color:var(--cyan);margin:4px;
+}
+footer{padding:50px 0;text-align:center;color:#72647e;font:10px 'DM Mono',monospace}
+
+/* PORTAL */
+#opening{
+ background:radial-gradient(ellipse at 50% 48%,#312052 0%,#130d25 35%,#080610 75%);
+ position:relative;overflow:hidden;
+}
+.opening-inner{min-height:100vh;padding:40px 20px}
+.portal{
+ width:min(300px,70vw);aspect-ratio:1;border-radius:50%;
+ position:relative;margin:20px auto 40px;
+ background:radial-gradient(circle,#130e29 30%,#6b3e9e 48%,#e18bd6 50%,#5940a8 54%,#111 68%);
+ box-shadow:0 0 45px #9864e4,0 0 100px #8a4ccf66, inset 0 0 35px #f4aaff;
+ animation:portal 7s linear infinite;
+}
+.portal:before,.portal:after{
+ content:"";position:absolute;inset:12%;border:2px solid #f5b8ff;
+ border-radius:50%;animation:spin 12s linear infinite;
+}
+.portal:after{inset:24%;border-color:var(--cyan);animation-direction:reverse;animation-duration:7s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes portal{50%{filter:hue-rotate(35deg);transform:scale(1.04)}}
+.opening-inner h1{font-size:clamp(44px,9vw,94px)}
+.opening-inner .sub{font:11px 'DM Mono',monospace;letter-spacing:4px;color:var(--cyan)}
+.small-note{font-size:11px;color:#a99bbd;letter-spacing:1px;margin-top:22px}
+
+/* NAV */
+nav{
+ position:sticky;top:0;z-index:20;background:#090711eF;
+ backdrop-filter:blur(18px);border-bottom:1px solid #30233e;
+}
+.nav-inner{
+ width:min(1100px,92%);margin:auto;display:flex;align-items:center;
+ justify-content:space-between;gap:10px;padding:14px 0;
+}
+.brand{font:11px 'DM Mono',monospace;color:var(--pink);letter-spacing:2px}
+.nav-links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav-links button{
+ background:none;border:0;color:#a99bbd;padding:9px;
+ font-size:10px;white-space:nowrap;
+}
+.nav-links button:hover,.nav-links button.selected{color:var(--cyan)}
+.progress{height:2px;background:#20172e}
+#progressFill{height:2px;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:.3s}
+
+/* CONTENT */
+.content{padding-bottom:80px}
+.hero-panel{
+ border:1px solid #3c2c50;border-radius:25px;padding:45px;
+ background:radial-gradient(circle at 90% 0%,#49305e55,transparent 40%),#120d20;
+ margin:25px 0 45px;
+}
+.hero-panel .big{font-size:55px}
+.quote{
+ font:italic 21px 'Playfair Display',serif;
+ color:#e9d8ff;line-height:1.7;
+}
+.memory-card{min-height:195px;display:flex;flex-direction:column;justify-content:space-between}
+.memory-card small{font:10px 'DM Mono',monospace;color:var(--pink)}
+.memory-card h3{margin-top:20px}
+
+/* MULTIVERSE */
+.universe{
+ background:radial-gradient(circle at 80% 20%,#493063 0,transparent 38%),#100b1d;
+ border-radius:25px;padding:35px;margin:20px 0;border:1px solid #49345f;
+}
+.universe-number{font:11px 'DM Mono',monospace;color:var(--cyan)}
+.universe h3{font-size:28px;margin:17px 0}
+.universe .universe-emoji{font-size:58px}
+.dots{display:flex;gap:8px;margin:25px 0}
+.dot{width:7px;height:7px;border-radius:50%;background:#554467}
+.dot.active{background:var(--pink);box-shadow:0 0 10px var(--pink)}
+
+/* GAME */
+.gamebox{
+ max-width:650px;margin:25px auto;padding:30px;
+ background:#151024;border:1px solid var(--line);border-radius:22px;
+}
+.answers{display:grid;gap:10px;margin-top:25px}
+.answer{
+ background:#201831;color:var(--white);border:1px solid #463459;
+ border-radius:12px;padding:15px;text-align:left;transition:.2s;
+}
+.answer:hover{border-color:var(--cyan);transform:translateX(4px)}
+#gameFeedback{margin-top:20px;min-height:50px;color:var(--pink);font-size:14px}
+
+/* LETTER */
+.letter{
+ max-width:720px;margin:30px auto;padding:clamp(25px,6vw,65px);
+ background:linear-gradient(140deg,#20162c,#110d1a);
+ border:1px solid #665078;border-radius:4px 25px 4px 25px;
+ position:relative;
+}
+.letter:before{content:"✦";position:absolute;right:25px;top:20px;color:var(--pink)}
+.letter p{font:17px/2 'Playfair Display',serif;color:#e1d4ef}
+.letter .editable{min-height:230px;outline:none;border-bottom:1px dashed #654c77;padding:10px}
+.letter .editable:focus{border-color:var(--cyan)}
+[contenteditable="true"]:empty:before{content:attr(data-placeholder);color:#8b789d}
+
+/* CAKE */
+.cake-scene{padding:45px 10px;text-align:center}
+.cake{font-size:110px;filter:drop-shadow(0 0 25px #e58bcd66)}
+.candle-message{font:italic 21px 'Playfair Display',serif;color:var(--pink);margin:20px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
+
+/* FOOTER NAV */
+.chapter-controls{display:flex;justify-content:space-between;gap:12px;margin:45px 0}
+.chapter-controls button{min-width:110px}
+.final-star{font-size:70px;animation:portal 4s infinite}
+
+/* MUSIC */
+.track{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}
+.track span{font-size:13px}
+.track small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+@media(max-width:700px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .hero-panel{padding:25px}
+ .nav-inner{align-items:flex-start;flex-direction:column}
+ .nav-links{width:100%}
+ .section-head{padding-top:65px}
+}
+@media(max-width:430px){
+ .grid{grid-template-columns:1fr}
+ h1{letter-spacing:-2px}
+ .card{padding:21px}
+ .universe{padding:23px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+<canvas id="confetti"></canvas>
+<div id="app">
+
+<!-- CHAPTER 0: PORTAL -->
+<section id="opening" class="screen active">
+ <div class="opening-inner center">
+  <div class="eyebrow mono">TRANSMISSION RECEIVED · 29.12</div>
+  <div class="portal"></div>
+  <div class="sub">AN UNAUTHORISED UNIVERSE</div>
+  <h1 class="gradient">THE<br>CHUHA-VERSE</h1>
+  <p>Somewhere between reality and absolute nonsense,<br>there exists a universe with your name on it.</p>
+  <button class="primary" onclick="enterUniverse()">ENTER THE UNIVERSE ↗</button>
+  <div class="small-note">WARNING: CHUHA CONTENT DETECTED</div>
+ </div>
+</section>
+
+<!-- NAVIGATION -->
+<nav id="navigation" style="display:none">
+ <div class="nav-inner">
+  <div class="brand">✦ THE CHUHA-VERSE</div>
+  <div class="nav-links" id="navLinks"></div>
+ </div>
+ <div class="progress"><div id="progressFill"></div></div>
+</nav>
+
+<!-- CHAPTER 1 -->
+<section id="chapter1" class="screen content">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow mono">CHAPTER 01 / ARRIVAL</div>
+   <h2>Well, well,<br><span class="gradient">look who arrived.</span></h2>
+   <p>Dear Chuha, welcome to your own universe. It took 20 days, several questionable decisions and an unreasonable amount of effort to construct this place.</p>
+  </div>
+  <div class="hero-panel">
+   <div class="big">🪐</div>
+   <div class="eyebrow mono">UNIVERSE REGISTRATION</div>
+   <h2>Subject identified:<br><span class="gradient">CHUHA.</span></h2>
+   <p>Classification: Unpredictable life form.</p>
+   <p>Special abilities: Overthinking, sleeping mid-conversation, accidental comedy and making ordinary conversations unnecessarily memorable.</p>
+   <div class="divider"></div>
+   <span class="pill">SPECIMEN 001</span>
+   <span class="pill">HUMAN(ISH)</span>
+   <span class="pill">CHAOS LEVEL: UNKNOWN</span>
+  </div>
+  <div class="quote">"Not every person becomes a whole universe. Some people just happen to be particularly difficult to explain."</div>
+ </div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section id="chapter2" class="screen content">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow mono">CHAPTER 02 / ALTERNATE REALITIES</div>
+   <h2>The <span class="gradient">Chuha Multiverse.</span></h2>
+   <p>Scientists discovered multiple versions of the same person. Unfortunately, every single one was still Chuha.</p>
+  </div>
+  <div class="universe">
+   <div class="universe-emoji" id="universeEmoji">🧠</div>
+   <div class="universe-number" id="universeNumber">UNIVERSE 001 / 006</div>
+   <h3 id="universeTitle">The Overthinking Dimension</h3>
+   <p id="universeDescription">A place where a two-word message receives 17 possible interpretations, 4 theories and an emergency investigation.</p>
+   <div class="dots" id="universeDots"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="secondary" onclick="changeUniverse(-1)">← PREVIOUS</button>
+    <button class="primary" onclick="changeUniverse(1)">NEXT UNIVERSE →</button>
+   </div>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="emoji">🌌</div><h3>Parallel existence</h3><p>Every version is equally questionable.</p></div>
+   <div class="card"><div class="emoji">🛸</div><h3>Scientific conclusion</h3><p>There is no cure. Researchers have stopped trying.</p></div>
+   <div class="card"><div class="emoji">💀</div><h3>Final observation</h3><p>Somehow, the original is still the most confusing.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section id="chapter3" class="screen content">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow mono">CHAPTER 03 / THE ARCHIVES</div>
+   <h2>Evidence of<br><span class="gradient">our existence.</span></h2>
+   <p>A collection of incidents that deserve to be preserved, because apparently normal conversations were never an option.</p>
+  </div>
+  <div class="grid">
+   <div class="card memory-card">
+    <small>ARCHIVE 001 · THE DISAPPEARANCE</small>
+    <div><div class="emoji">📡</div><h3>The Great Internet Incident</h3><p>One minute: conversation. Next morning: "mera net kyu mar gaya". An award-worthy performance.</p></div>
+   </div>
+   <div class="card memory-card">
+    <small>ARCHIVE 002 · THE STING</small>
+    <div><div class="emoji">🗂️</div><h3>Classified Information</h3><p>Is case ke baare mein zyada bolna theek nahi hoga. Kuch raaz raaz hi rehne chahiye.</p></div>
+   </div>
+   <div class="card memory-card">
+    <small>ARCHIVE 003 · THE EMOTIONAL FILE</small>
+    <div><div class="emoji">🫠</div><h3>Emotional Damage</h3><p>Subject gets embarrassed when conversations become unexpectedly emotional. Investigation ongoing.</p></div>
+   </div>
+   <div class="card memory-card">
+    <small>ARCHIVE 004 · THE SOCIAL EXPERIMENT</small>
+    <div><div class="emoji">👀</div><h3>The First Impression</h3><p>Apparently, first impressions were made before the actual evidence was reviewed.</p></div>
+   </div>
+   <div class="card memory-card">
+    <small>ARCHIVE 005 · THE FLIRTING DEPARTMENT</small>
+    <div><div class="emoji">💀</div><h3>Rizz Under Investigation</h3><p>Attempts have been made. Results are yet to be independently verified.</p></div>
+   </div>
+   <div class="card memory-card">
+    <small>ARCHIVE 006 · THE FRIENDSHIP</small>
+    <div><div class="emoji">💌</div><h3>Unexpected Plot Twist</h3><p>Somehow, somewhere between all the nonsense, this became something worth keeping.</p></div>
+   </div>
+  </div>
+  <div class="hero-panel" style="margin-top:30px">
+   <div class="eyebrow mono">ARCHIVE ADDITION</div>
+   <h3>20 days. Countless memories.</h3>
+   <p>This archive is incomplete on purpose. There are some things that only make sense to the people who were there.</p>
+  </div>
+ </div>
+</section>
+
+<!-- CHAPTER 4 -->
+<section id="chapter4" class="screen content">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow mono">CHAPTER 04 / THE MUSEUM</div>
+   <h2>A museum of<br><span class="gradient">Chuha things.</span></h2>
+   <p>Everything that makes this particular human being this particular human being.</p>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="emoji">🎧</div><h3>The Music Room</h3><p>Lana Del Rey, The Neighbourhood, The Weeknd, Lord Huron, Billie Eilish and Isabel LaRosa.</p></div>
+   <div class="card"><div class="emoji">🌅</div><h3>The Sunset Gallery</h3><p>For the person who appreciates a good sky and sitting in the sun.</p></div>
+   <div class="card"><div class="emoji">🎨</div><h3>The Art Studio</h3><p>Drawings, creativity and the occasional masterpiece.</p></div>
+   <div class="card"><div class="emoji">🕷️</div><h3>The Spider-Verse</h3><p>A little Spider-Man appreciation is mandatory.</p></div>
+   <div class="card"><div class="emoji">👻</div><h3>The Paranormal Wing</h3><p>Ghosts, mysteries and things that probably shouldn't be investigated at night.</p></div>
+   <div class="card"><div class="emoji">🐈</div><h3>The Cat Department</h3><p>Because cats. No further explanation required.</p></div>
+   <div class="card"><div class="emoji">📖</div><h3>The Reading Corner</h3><p>Anime, manhwa and drama-related activities.</p></div>
+   <div class="card"><div class="emoji">🤖</div><h3>The Future Lab</h3><p>Machine learning, AI and video understanding. Actual intellectual activities detected.</p></div>
+   <div class="card"><div class="emoji">🎬</div><h3>The Cinema</h3><p>Jake Gyllenhaal appreciation section. Film selection pending.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- CHAPTER 5 -->
+<section id="chapter5" class="screen content">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow mono">CHAPTER 05 / EXPERIMENTAL DEPARTMENT</div>
+   <h2>The final<br><span class="gradient">Chuha test.</span></h2>
+   <p>Three questions. One subject. Absolutely no academic value.</p>
+  </div>
+  <div class="gamebox">
+   <div class="eyebrow mono" id="questionCount">QUESTION 01 / 03</div>
+   <h3 id="questionText" style="font-size:25px;margin-top:25px">If your brain had a customer service department, what would its status be?</h3>
+   <div class="answers" id="answers"></div>
+   <div id="gameFeedback"></div>
+   <button class="secondary" onclick="nextQuestion()" id="nextQuestion" disabled>NEXT QUESTION →</button>
+  </div>
+  <div class="center" style="padding:20px">
+   <span class="pill">NO WRONG ANSWERS</span>
+   <span class="pill">EXCEPT MAYBE YOURS</span>
+  </div>
+ </div>
+</section>
+
+<!-- CHAPTER 6 -->
+<section id="chapter6" class="screen content">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow mono">CHAPTER 06 / THE SOUNDTRACK</div>
+   <h2>A little music<br><span class="gradient">for your universe.</span></h2>
+   <p>Some songs feel like entire places. Here's a little collection of sounds that belong in your universe.</p>
+  </div>
+  <div class="hero-panel">
+   <div class="eyebrow mono">THE CHUHA SOUNDTRACK</div>
+   <div class="quote">"Somewhere between the songs, there are memories that don't need words."</div>
+  </div>
+  <div class="card" style="padding:25px">
+   <div class="track"><span>White Mustang<small>Lana Del Rey</small></span><span>✦ 01</span></div>
+   <div class="track"><span>Harleys in Hawaii<small>Katy Perry</small></span><span>✦ 02</span></div>
+   <div class="track"><span>Sweet<small>Lana Del Rey</small></span><span>✦ 03</span></div>
+   <div class="track"><span>Softcore<small>The Neighbourhood</small></span><span>✦ 04</span></div>
+   <div class="track"><span>Call Out My Name<small>The Weeknd</small></span><span>✦ 05</span></div>
+   <div class="track"><span>West Coast<small>Lana Del Rey</small></span><span>✦ 06</span></div>
+  </div>
+  <div class="hero-panel">
+   <h3>One little instruction.</h3>
+   <p>Put on your headphones, pick your favourite song and explore the rest of your universe.</p>
+   <p class="muted" style="font-size:11px">Music isn't embedded. Add your own playlist link below if you'd like to make it playable.</p>
+   <input id="playlistURL" type="url" placeholder="Paste your playlist link here (optional)" style="width:100%;padding:14px;background:#090711;border:1px solid #59456e;border-radius:10px;color:white;margin-bottom:12px">
+   <button class="primary" onclick="openPlaylist()">OPEN MY PLAYLIST ↗</button>
+  </div>
+ </div>
+</section>
+
+<!-- CHAPTER 7 -->
+<section id="chapter7" class="screen content">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow mono">CHAPTER 07 / A QUIETER PLACE</div>
+   <h2>Somewhere<br><span class="gradient">under the same sky.</span></h2>
+   <p>Let's turn the volume down for a moment.</p>
+  </div>
+  <div style="border-radius:25px;overflow:hidden;position:relative;min-height:360px;background:linear-gradient(180deg,#30244e,#9c527c 45%,#ef9b83 70%,#171128);display:flex;align-items:end;padding:35px">
+   <div style="position:absolute;top:55px;right:15%;width:95px;height:95px;border-radius:50%;background:#ffcfad;box-shadow:0 0 65px #ffb8a7"></div>
+   <div style="position:relative;z-index:1">
+    <div class="eyebrow mono" style="color:white">THE SUNSET ROOM</div>
+    <h2 style="font-family:'Playfair Display';font-weight:500">A sky worth<br>stopping for.</h2>
+    <p style="color:white">Even from different places, we get to share the same little moments.</p>
+   </div>
+  </div>
+  <div class="hero-panel" style="margin-top:25px">
+   <div class="quote">"Not every good thing needs to be loud. Sometimes it's just knowing that somewhere, someone is having a day, listening to a song, looking at the sky, and existing in this enormous universe."</div>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="emoji">🌙</div><h3>For the late nights</h3><p>May there always be something worth staying awake for. (Preferably not a 4 AM overthinking session.)</p></div>
+   <div class="card"><div class="emoji">☀️</div><h3>For the mornings</h3><p>May your days bring little things that make you happy.</p></div>
+   <div class="card"><div class="emoji">✨</div><h3>For everything ahead</h3><p>May you keep discovering things that make life interesting.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- CHAPTER 8 -->
+<section id="chapter8" class="screen content">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow mono">CHAPTER 08 / PERSONAL TRANSMISSION</div>
+   <h2>One thing<br><span class="gradient">from Amsie.</span></h2>
+   <p>All the jokes aside. This part belongs to you.</p>
+  </div>
+  <div class="letter">
+   <div class="eyebrow mono">A LETTER · OPEN WHEN READY</div>
+   <h2 style="font-family:'Playfair Display';font-weight:500">Dear Chuha,</h2>
+   <div class="editable" contenteditable="true" data-placeholder="Write your letter here, Amsie. Take your time. This space is yours..."></div>
+   <div class="divider"></div>
+   <p style="font-size:14px;color:var(--pink)">With love,</p>
+   <p style="font-size:19px;color:white">Amsie ♡</p>
+   <div class="eyebrow mono" style="text-align:right">END OF TRANSMISSION</div>
+  </div>
+  <div class="center">
+   <span class="muted" style="font-size:11px">YOUR WORDS. YOUR MOMENT. YOURS TO WRITE.</span>
+  </div>
+ </div>
+</section>
+
+<!-- CHAPTER 9 -->
+<section id="chapter9" class="screen content">
+ <div class="wrap">
+  <div class="center" style="padding:100px 0 30px">
+   <div class="final-star">✦</div>
+   <div class="eyebrow mono">CHAPTER 09 / THE GRAND FINALE</div>
+   <h1 class="gradient">HAPPY<br>BIRTHDAY.</h1>
+   <p>December 29. The day this universe got its most questionable resident.</p>
+  </div>
+  <div class="hero-panel center">
+   <div class="eyebrow mono">BIRTHDAY PROTOCOL INITIATED</div>
+   <div class="cake-scene">
+    <div class="cake">🎂</div>
+    <div class="candle-message">Make a wish, Chuha.</div>
+    <button class="primary" onclick="birthdaySurprise()">ACTIVATE BIRTHDAY MAGIC ✨</button>
+    <p id="birthdayMessage" style="margin-top:25px"></p>
+   </div>
+  </div>
+  <div class="center" style="padding:35px 0">
+   <div class="eyebrow mono">A FINAL NOTE</div>
+   <h2 style="font-family:'Playfair Display';font-weight:500">To the original Chuha.</h2>
+   <p style="max-width:580px">Out of all the possible people, all the possible conversations and all the possible universes, I'm glad this one had you in it.</p>
+   <p class="quote">"You were never just another chapter. You became an entire universe."</p>
+   <div class="divider" style="width:80%"></div>
+   <div class="final-star">🌌</div>
+   <h2 class="gradient">THE END?</h2>
+   <p>Not really. Just the end of this little project.</p>
+   <span class="pill">20 DAYS</span>
+   <span class="pill">INFINITE MEMORIES</span>
+   <span class="pill">ONE CHUHA</span>
+   <p style="margin-top:30px;font:11px 'DM Mono',monospace;color:var(--pink)">MADE WITH ♡ BY AMSIE</p>
+   <button class="secondary" onclick="goTo(1)">↶ REVISIT THE UNIVERSE</button>
+  </div>
+ </div>
+</section>
+
+</div>
+
+<script>
+// =====================================
+// STARFIELD
+// =====================================
+const starCanvas=document.getElementById('stars');
+const starCtx=starCanvas.getContext('2d');
+let stars=[];
+function createStars(){
+ starCanvas.width=innerWidth*devicePixelRatio;
+ starCanvas.height=innerHeight*devicePixelRatio;
+ starCanvas.style.width=innerWidth+'px';
+ starCanvas.style.height=innerHeight+'px';
+ starCtx.scale(devicePixelRatio,devicePixelRatio);
+ stars=Array.from({length:130},()=>({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  r:Math.random()*1.5+.3,a:Math.random(),speed:Math.random()*.008+.002
+ }));
+}
+function drawStars(){
+ starCtx.clearRect(0,0,innerWidth,innerHeight);
+ stars.forEach(s=>{
+  s.a+=s.speed;
+  let alpha=.3+Math.abs(Math.sin(s.a))*.7;
+  starCtx.fillStyle=`rgba(220,205,255,${alpha})`;
+  starCtx.beginPath();starCtx.arc(s.x,s.y,s.r,0,Math.PI*2);starCtx.fill();
+ });
+ requestAnimationFrame(drawStars);
+}
+addEventListener('resize',createStars);
+createStars();drawStars();
+
+// =====================================
+// CHAPTER NAVIGATION
+// =====================================
+const chapters=[
+ ['01','Arrival'],['02','Multiverse'],['03','Archives'],
+ ['04','Museum'],['05','Game'],['06','Soundtrack'],
+ ['07','Sunset'],['08','Letter'],['09','Finale']
+];
+let current=0;
+const nav=document.getElementById('navigation');
+const navLinks=document.getElementById('navLinks');
+
+chapters.forEach((c,i)=>{
+ const b=document.createElement('button');
+ b.textContent=c[0]+' '+c[1];
+ b.onclick=()=>goTo(i+1);
+ b.id='nav'+(i+1);
+ navLinks.appendChild(b);
+});
+
+function enterUniverse(){
+ nav.style.display='block';
+
+ document.querySelectorAll('.screen').forEach(screen=>{
+  screen.classList.remove('active');
+ });
+
+ document.getElementById('opening').classList.remove('active');
+ document.getElementById('chapter1').classList.add('active');
+
+ current=1;
+
+ document.querySelectorAll('.nav-links button').forEach(button=>{
+  button.classList.remove('selected');
+ });
+ document.getElementById('nav1').classList.add('selected');
+ document.getElementById('progressFill').style.width=(1/9*100)+'%';
+
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function goTo(n){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById('opening').classList.remove('active');
+ document.getElementById('chapter'+n).classList.add('active');
+ current=n;
+ document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('selected'));
+ document.getElementById('nav'+n)?.classList.add('selected');
+ document.getElementById('progressFill').style.width=(n/9*100)+'%';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function moveChapter(dir){
+ goTo(Math.min(9,Math.max(1,current+dir)));
+}
+
+// Add previous/next controls to every chapter
+for(let n=1;n<=9;n++){
+ const controls=document.createElement('div');
+ controls.className='chapter-controls';
+ controls.innerHTML=`
+  <button class="secondary" ${n===1?'disabled':''} onclick="moveChapter(-1)">← BACK</button>
+  <span class="eyebrow mono" style="align-self:center">${String(n).padStart(2,'0')} / 09</span>
+  <button class="primary" ${n===9?'disabled':''} onclick="moveChapter(1)">NEXT →</button>`;
+ document.querySelector('#chapter'+n+' .wrap').appendChild(controls);
+}
+
+// =====================================
+// MULTIVERSE
+// =====================================
+const universes=[
+ {emoji:'🧠',title:'The Overthinking Dimension',description:'A place where a two-word message receives 17 possible interpretations, 4 theories and an emergency investigation.'},
+ {emoji:'😴',title:'The Sleep Dimension',description:'Time works differently here. One minute you are talking, the next minute the subject has mysteriously entered another realm.'},
+ {emoji:'😎',title:'The Cool Guy Dimension',description:'Every sentence must sound effortlessly cool. Unfortunately, the universe keeps detecting second-hand embarrassment.'},
+ {emoji:'💘',title:'The Rizz Dimension',description:'A dimension full of attempted smooth conversations, unexpected plot twists and a questionable success rate.'},
+ {emoji:'🎨',title:'The Artist Dimension',description:'A parallel universe where every blank page has potential and every drawing has a story.'},
+ {emoji:'🌅',title:'The Sunset Dimension',description:'A peaceful little universe. Just skies, songs, sunlight and absolutely no unnecessary overthinking. Probably.'}
+];
+let universeIndex=0;
+function renderUniverse(){
+ const u=universes[universeIndex];
+ document.getElementById('universeEmoji').textContent=u.emoji;
+ document.getElementById('universeTitle').textContent=u.title;
+ document.getElementById('universeDescription').textContent=u.description;
+ document.getElementById('universeNumber').textContent=`UNIVERSE ${String(universeIndex+1).padStart(3,'0')} / 006`;
+ document.getElementById('universeDots').innerHTML=universes.map((_,i)=>`<span class="dot ${i===universeIndex?'active':''}"></span>`).join('');
+}
+function changeUniverse(dir){
+ universeIndex=(universeIndex+dir+universes.length)%universes.length;
+ renderUniverse();
+}
+renderUniverse();
+
+// =====================================
+// GAME
+// =====================================
+const questions=[
+ {q:'If your brain had a customer service department, what would its status be?',a:['Currently unavailable. Try again never.','We have received your complaint. We have ignored it.','Please hold. The brain is overthinking.'],f:['Accurate.','A concerning business model.','This is the correct answer.']},
+ {q:'You wake up in a completely different universe. What is your first move?',a:['Investigate everything.','Find the nearest sunset.','Pretend this is completely normal.'],f:['Naturally.','Finally, some priorities.','The acting career begins.']},
+ {q:'A documentary is made about your life. What is its title?',a:['The Art of Disappearing Mid-Conversation','How to Overthink Absolutely Everything','The Unfinished Cool Guy Project'],f:['The director has a lot of footage.','A very long documentary indeed.','A critically acclaimed comedy.']}
+];
+let qIndex=0,answered=false;
+function renderQuestion(){
+ const q=questions[qIndex];
+ answered=false;
+ document.getElementById('questionCount').textContent=`QUESTION ${String(qIndex+1).padStart(2,'0')} / 03`;
+ document.getElementById('questionText').textContent=q.q;
+ document.getElementById('gameFeedback').textContent='';
+ document.getElementById('nextQuestion').disabled=true;
+ document.getElementById('nextQuestion').textContent=qIndex===2?'SEE FINAL RESULT →':'NEXT QUESTION →';
+ document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${a}</button>`).join('');
+}
+function chooseAnswer(i){
+ if(answered)return;
+ answered=true;
+ document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===i)b.style.borderColor='var(--cyan)'});
+ document.getElementById('gameFeedback').textContent=questions[qIndex].f[i];
+ document.getElementById('nextQuestion').disabled=false;
+}
+function nextQuestion(){
+ if(!answered)return;
+ if(qIndex<2){qIndex++;renderQuestion()}
+ else{
+  document.getElementById('questionCount').textContent='EXPERIMENT COMPLETE';
+  document.getElementById('questionText').textContent='The results are in.';
+  document.getElementById('answers').innerHTML='<div class="hero-panel"><div class="big">🏆</div><h3>Certified Chuha.</h3><p>All answers have been recorded. The research team has no further questions.</p><p>Final verdict: An extremely rare and unnecessarily complicated specimen.</p></div>';
+  document.getElementById('gameFeedback').textContent='Thank you for participating in this very important investigation.';
+  document.getElementById('nextQuestion').disabled=true;
+ }
+}
+renderQuestion();
+
+// =====================================
+// PLAYLIST
+// =====================================
+function openPlaylist(){
+ const url=document.getElementById('playlistURL').value.trim();
+ if(!url){alert('Add your playlist link first!');return}
+ try{
+  const parsed=new URL(url);
+  if(parsed.protocol!=='https:'&&parsed.protocol!=='http:')throw Error();
+  window.open(parsed.href,'_blank','noopener');
+ }catch(e){alert('Please enter a valid playlist URL.')}
+}
+
+// =====================================
+// CONFETTI
+// =====================================
+const confettiCanvas=document.getElementById('confetti');
+const cctx=confettiCanvas.getContext('2d');
+let pieces=[],confettiRunning=false;
+function resizeConfetti(){
+ confettiCanvas.width=innerWidth*devicePixelRatio;
+ confettiCanvas.height=innerHeight*devicePixelRatio;
+ confettiCanvas.style.width=innerWidth+'px';
+ confettiCanvas.style.height=innerHeight+'px';
+}
+addEventListener('resize',resizeConfetti);resizeConfetti();
+
+function launchConfetti(){
+ pieces=Array.from({length:180},()=>({
+  x:Math.random()*innerWidth,
+  y:-Math.random()*innerHeight,
+  w:Math.random()*7+3,
+  h:Math.random()*10+4,
+  vx:(Math.random()-.5)*4,
+  vy:Math.random()*5+2,
+  angle:Math.random()*6,
+  color:['#ff91c8','#a88bff','#80eaff','#ffe6a8','#ffffff'][Math.floor(Math.random()*5)]
+ }));
+ if(!confettiRunning){confettiRunning=true;animateConfetti()}
+}
+function animateConfetti(){
+ cctx.clearRect(0,0,innerWidth,innerHeight);
+ pieces.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.angle+=.07;p.vy+=.025;
+  cctx.save();cctx.translate(p.x,p.y);cctx.rotate(p.angle);
+  cctx.fillStyle=p.color;cctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+  cctx.restore();
+ });
+ pieces=pieces.filter(p=>p.y<innerHeight+30);
+ if(pieces.length){requestAnimationFrame(animateConfetti)}
+ else{confettiRunning=false;cctx.clearRect(0,0,innerWidth,innerHeight)}
+}
+
+// =====================================
+// BIRTHDAY SURPRISE
+// =====================================
+let birthdayDone=false;
+function birthdaySurprise(){
+ if(birthdayDone)return;
+ birthdayDone=true;
+ launchConfetti();
+ document.getElementById('birthdayMessage').innerHTML=
+ '🎉 HAPPY BIRTHDAY, CHUHA! 🎉<br><br>May this new chapter bring you beautiful sunsets, good music, unexpected adventures, wonderful people and countless reasons to smile.<br><br>Never stop being wonderfully, ridiculously you. ♡';
+ document.querySelector('.cake').textContent='🎂✨';
+ document.querySelector('.candle-message').textContent='THE WISH HAS BEEN SENT INTO THE UNIVERSE.';
+ document.querySelector('#chapter9 .primary').textContent='BIRTHDAY MAGIC ACTIVATED ✓';
+}
+
+// =====================================
+// KEYBOARD NAVIGATION
+// =====================================
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&current>0)goTo(1);
+});
+</script>
+</body>
+</html>
